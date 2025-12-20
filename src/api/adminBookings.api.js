@@ -5,6 +5,11 @@ export const adminGetBookings = async (status) => {
     return res.data;
 };
 
+export const adminGetBooking = async (bookingId) => {
+    const res = await api.get(`/admin/bookings/${bookingId}`);
+    return res.data;
+};
+
 export const adminCancelBooking = async (bookingId) => {
     const res = await api.post(`/admin/bookings/${bookingId}/cancel`);
     return res.data;

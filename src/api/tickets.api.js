@@ -1,6 +1,6 @@
 import api from "./axios";
 
-export const myTickets = async () => {
-    const res = await api.get("/tickets/my");
+export const myTickets = async (passengerId) => {
+    const res = await api.get("/tickets/by-passenger", { params: { passengerId } });
     return res.data;
 };

@@ -1,15 +1,19 @@
 import { useEffect, useState } from "react";
 import { myTickets } from "../../../api/tickets.api";
+import { useAuth } from "../../../auth/AuthContext";
 
 const MyTickets = () => {
+    const { user } = useAuth();
     const [items, setItems] = useState([]);
     const [error, setError] = useState("");
 
     useEffect(() => {
-        myTickets()
-            .then(setItems)
-            .catch((err) => setError(err?.response?.data?.message || "Failed to load tickets"));
-    }, []);
+        if (user?.id) {
+            myTickets(user.id)
+                .then(setItems)
+                .catch((err) => setError(err?.response?.data?.message || "Failed to load tickets"));
+        }
+    }, [user]);
 
     return (
         <div>
