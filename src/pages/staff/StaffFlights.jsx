@@ -34,10 +34,14 @@ const StaffFlights = () => {
 
     const fetchFlights = async () => {
         try {
-            const response = await adminGetFlights();
-            setFlights(response.data || []);
+            const flightsData = await adminGetFlights();
+            console.log('Flights data:', flightsData); // Debug log
+            setFlights(Array.isArray(flightsData) ? flightsData : []);
+            setFilteredFlights(Array.isArray(flightsData) ? flightsData : []);
         } catch (error) {
             console.error('Error fetching flights:', error);
+            setFlights([]);
+            setFilteredFlights([]);
         } finally {
             setLoading(false);
         }
@@ -95,6 +99,7 @@ const StaffFlights = () => {
                         />
                     </div>
 
+
                     <div style={{ overflowX: 'auto' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #ccc' }}>
                             <thead>
@@ -103,6 +108,7 @@ const StaffFlights = () => {
                                     <th style={{ padding: '10px', border: '1px solid #ccc' }}>Airline</th>
                                     <th style={{ padding: '10px', border: '1px solid #ccc' }}>Route</th>
                                     <th style={{ padding: '10px', border: '1px solid #ccc' }}>Departure</th>
+                                    <th style={{ padding: '10px', border: '1px solid #ccc' }}>Arrival</th>
                                     <th style={{ padding: '10px', border: '1px solid #ccc' }}>Status</th>
                                 </tr>
                             </thead>
@@ -117,7 +123,19 @@ const StaffFlights = () => {
                                         <td style={{ padding: '10px', border: '1px solid #ccc' }}>
                                             {new Date(flight.departureTime).toLocaleString()}
                                         </td>
-                                        <td style={{ padding: '10px', border: '1px solid #ccc' }}>{flight.status || 'Active'}</td>
+                                        <td style={{ padding: '10px', border: '1px solid #ccc' }}>
+                                            {new Date(flight.arrivalTime).toLocaleString()}
+                                        </td>
+                                        <td style={{ padding: '10px', border: '1px solid #ccc' }}>
+                                            <span style={{
+                                                padding: '4px 8px',
+                                                borderRadius: '4px',
+                                                backgroundColor: (flight.status || 'ACTIVE') === 'ACTIVE' ? '#d4edda' : '#f8d7da',
+                                                color: (flight.status || 'ACTIVE') === 'ACTIVE' ? '#155724' : '#721c24'
+                                            }}>
+                                                {flight.status || 'ACTIVE'}
+                                            </span>
+                                        </td>
                                     </tr>
                                 ))}
                             </tbody>
