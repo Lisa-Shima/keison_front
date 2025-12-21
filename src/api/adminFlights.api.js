@@ -19,3 +19,8 @@ export const adminUpdateSeatStatus = async ({ seatId, payload }) => {
     const res = await api.put(`/admin/flights/seats/${seatId}/status`, payload);
     return res.data;
 };
+
+export const adminGetFlights = async () => {
+    const res = await api.get("/admin/flights");
+    return res.data;
+};
